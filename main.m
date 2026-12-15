@@ -35,6 +35,8 @@ dt = 0.1;
 u_horizon = zeros(2, N); 
 Pos_actuelle = Pos_depart;
 
+traj = Pos_actuelle; % 
+
 while distToPoint(Pos_actuelle, Pos_arrive) > 0.1
     S_rollout_cost = zeros(1,K);
     all_delta_u = zeros(2, N, K);
@@ -75,9 +77,10 @@ while distToPoint(Pos_actuelle, Pos_arrive) > 0.1
     % Envoie de commande
     X = nextState(X, u_horizon(:, 1), dt, D, vit_braquage_max);
     Pos_actuelle = [X(1), X(2)];
+    traj = [traj; Pos_actuelle]; %#ok<AGROW>
     u_horizon = [u_horizon(:, 2:end), zeros(2, 1)];
 end
 
 
 %% 
-plotagem(obstacles, marge);
+plotagem(obstacles, marge, traj, Pos_depart, Pos_arrive);
